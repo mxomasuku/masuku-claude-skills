@@ -65,6 +65,8 @@ A meta-skill for building new skills. Uses the DBS (Direction, Blueprints, Solut
 | **MCP connections** | None |
 | **Output** | Guided skill architecture session + generated skill files |
 
+> Framework by [AI Foundations](https://aifoundations.io/resources/the-dbs-framework-skill). Included here for convenience — all credit to the original authors.
+
 ---
 
 ## Installation
@@ -117,11 +119,19 @@ The `deadline` skill defaults to `Africa/Johannesburg` (SAST, UTC+2). Change the
 
 ---
 
+## Adding a skill
+
+Copy [`_template/SKILL.md`](_template/SKILL.md) into a new folder under `skills/` and fill it in. Every skill needs: purpose, inputs, outputs, failure cases, and a realistic example output — before the workflow starts. Keep the purpose to 1–2 lines.
+
+---
+
 ## Structure
 
 ```
 masuku-claude-skills/
 ├── README.md
+├── _template/
+│   └── SKILL.md        ← copy this when adding a new skill
 └── skills/
     ├── today/
     │   └── SKILL.md

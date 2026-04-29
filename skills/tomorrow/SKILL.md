@@ -5,7 +5,35 @@ description: Generate a daily brief for tomorrow — pulls Google Calendar event
 
 # Tomorrow
 
-A daily brief skill. Builds a clean, scannable rundown of tomorrow by pulling from Google Calendar and Gmail.
+**Purpose:** Next-day planning brief. Pulls tomorrow's full calendar and action-needed Gmail from the last 36 hours into one clean scan — so you can prep the night before or first thing in the morning.
+
+**Inputs:** None from the user. Current date and tomorrow's date are fetched automatically via bash.
+
+**Outputs:** Plain-text brief in chat with two sections — `CALENDAR` (all of tomorrow's events) and `EMAILS` (threads from the last 36h that need a reply or action).
+
+**Failure cases:**
+- Either connector missing → stops completely and names which one is absent (doesn't half-build from one source)
+- Auth expired → surfaces the error and stops, tells the user to reconnect
+
+**Example output:**
+```
+It's Wednesday 22:10. Tomorrow is Thursday, 01 May 2026.
+You have 3 events, 2 emails to handle.
+
+CALENDAR
+09:00–10:00  Standup · Work
+13:00–14:00  Trogern check-in · Work · Zoom
+17:00–17:30  Call with Rudo · Personal
+
+EMAILS
+Tatenda M — Invoice #047 follow-up · work
+   Sent revised invoice, waiting on sign-off before Friday — needs a reply.
+
+Upwork — Proposal shortlisted: React dashboard · personal
+   Client shortlisted your proposal and left a question about your timeline.
+```
+
+---
 
 The user operates multiple Google accounts but has set up aggregation — calendars are shared into and emails forward into the **primary account**. So one Google Calendar connector and one Gmail connector see everything. Don't try to call multiple calendar/gmail tools per account.
 

@@ -5,7 +5,42 @@ description: "Generate a real-time daily status check — pulls today's remainin
 
 # Today
 
-A real-time status check skill. Builds a clean, scannable rundown of what's happening today by pulling from Google Calendar, Gmail, Slack, and iMessages.
+**Purpose:** Real-time status check. Pulls remaining calendar events, actionable emails, Slack threads, and unread iMessages into one scannable brief. Covers the current day from now forward — not a recap, not a plan, just what's live right now.
+
+**Inputs:** None from the user. Current time and 12-hour lookback window are fetched automatically via bash.
+
+**Outputs:** Plain-text brief in chat with four sections — `CALENDAR (remaining)`, `EMAILS (last 12h)`, `SLACK (last 12h)`, `IMESSAGES (unread)`. Only items that passed the noise filter appear in the counts.
+
+**Failure cases:**
+- Connector not installed → section replaced with `[SOURCE] — connector not available`, rest of brief still builds
+- Auth expired → surfaced inline per source, rest of brief continues
+- Slack rate-limited → noted and skipped, no retry loop
+
+**Example output:**
+```
+It's Wednesday 14:32. Today is Wednesday, 30 Apr 2026.
+You have 2 events remaining, 3 emails, 1 Slack thread, 0 iMessages to handle.
+
+CALENDAR (remaining)
+15:00–16:00  Sync with Trogern · Work
+18:00–18:30  Call — Loodabeats review · Personal
+
+EMAILS (last 12h)
+Tatenda M — Re: Invoice #047 · work
+   Asking if the revised total includes VAT — needs a reply before EOD.
+
+Upwork — New message from client · personal [opened]
+   Client responded to your proposal on the React dashboard job, wants a quick call.
+
+Dev Alerts — Build failed on staging · work
+   FYI: CI pipeline failed, no action needed from you (auto-retried and passed).
+
+SLACK (last 12h)
+Rudo — #general
+   Asked if you're joining the Friday retro — no reply yet.
+```
+
+---
 
 The user operates multiple Google accounts but has set up aggregation — calendars are shared into and emails forward into the **primary account**. So one Google Calendar connector and one Gmail connector see everything. Don't try to call multiple calendar/gmail tools per account.
 

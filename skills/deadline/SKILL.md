@@ -13,6 +13,27 @@ description: >
 
 # Deadline Logger
 
+**Purpose:** Log a deadline to Google Calendar in one command. Parses natural-language input, creates the event, and auto-calculates a smart reminder — no forms, no fuss.
+
+**Inputs:** A natural-language string with a date, optional time, and title. Examples: `/deadline 24 May Submit Assignment`, `/deadline tomorrow 9am call with the team`, `/deadline Friday standup`.
+
+**Outputs:** Two Google Calendar events — the deadline (tomato red) and a reminder event (tangerine orange) — plus a confirmation message in chat.
+
+**Failure cases:**
+- No date found → asks for clarification, creates nothing
+- Past date detected → warns the user before creating anything
+- Ambiguous input (e.g. `/deadline do the thing`) → asks when it's due
+
+**Example output:**
+```
+Deadline logged!
+Submit Assignment — Sunday 24 May 2026, 09:00–10:00 SAST
+Reminder set for Saturday 23 May at 09:00
+(No time specified — defaulted to 09:00)
+```
+
+---
+
 Log deadlines fast and get them onto Google Calendar with a smart reminder — so
 you never miss a due date, meeting, or deliverable.
 
